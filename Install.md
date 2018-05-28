@@ -1,6 +1,17 @@
 # SwarmSense IoT Platform Setup
 
-`apt-get update`
+Download the latest `swarmsense.tar.gz` file from [release](https://github.com/baseapp/SwarmSense-IoT-Platform/releases). 
+
+Now extrect this `swarmsense.tar.gz` file and it has `snms.zip` file that has all files and packages required 
+for the setup of SwarmSense IoT Platform. To extrect the `snms.zip` file, you may need to install `unzip`.
+
+Now extrect the file:
+  
+    $ unzip snms.zip
+
+This will create a `release` folder. This folder has the frontend, backend and the configuration files.
+
+First of all let's install the database and other dependencies.
 
 ## Setup Postfix
 Install postfix with following command.
