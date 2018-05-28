@@ -51,8 +51,28 @@ While installing it will ask for site type and hostname. For site type, select '
 
 ## Install Frontend Application
 
+    mkdir /var/www/snms
+    cp swarmsense-ui.tar.bz2 /var/www/snms
+    cd /var/www/snms/
+    tar -xf swarmsense-ui.tar.bz2
+    rm swarmsense-ui.tar.bz2
+
 ## Install Backend Application
 
+    export LC_ALL=C.UTF-8
+    export LANG=C.UTF-8
+    pip3 install -r requirements.txt
+    pip3 install snms.tar.gz
+    snms db prepare
+    snms user create -a -c
+
 ## Configure Services and Start All
+
+    service nginx reload
+    service nginx start
+    systemctl enable supervisor
+    systemctl start supervisor
+    /etc/init.d/celerybeat start
+    supervisorctl reload
 
 ------------------------------------- DONE --------------------------
